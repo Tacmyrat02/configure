@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class GiteeService {
+  String get baseUrl => dotenv.env['GITEE_BASE_URL'] ?? 'gitee.com';
   String get owner => dotenv.env['GITEE_OWNER'] ?? '';
   String get repo => dotenv.env['GITEE_REPO'] ?? '';
   String get accessToken => dotenv.env['GITEE_TOKEN'] ?? '';
@@ -13,7 +14,7 @@ class GiteeService {
     if (owner.isEmpty || repo.isEmpty || accessToken.isEmpty) return null;
     try {
       final response = await http.get(
-        Uri.parse('https://gitee.com/api/v5/repos/$owner/$repo/contents/$path?access_token=$accessToken'),
+        Uri.parse('https://$baseUrl/api/v5/repos/$owner/$repo/contents/$path?access_token=$accessToken'),
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -37,7 +38,7 @@ class GiteeService {
 
     try {
       final response = await http.put(
-        Uri.parse('https://gitee.com/api/v5/repos/$owner/$repo/contents/$path?access_token=$accessToken'),
+        Uri.parse('https://$baseUrl/api/v5/repos/$owner/$repo/contents/$path?access_token=$accessToken'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(body),
       );
